@@ -1,0 +1,246 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Español en Audio (Copy)</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: início com grade de tópicos; cada tópico abre cabeçalho navy + grade de cartões-frase com player de onda */
+:root{
+  --bg:#f6f3ee; --card:#ffffff; --fg:#14213d; --muted:#5b6478; --line:#e4dfd6;
+  --red:#c8102e; --yellow:#ffc400; --navy:#14213d; --wave:#d6d0c4; --wave-on:#c8102e;
+  --chip:#fff4cc; --chip-fg:#7a5a00; --head-fg:#ffffff; --head-muted:#c3cbe0;
+  --display:"Bricolage Grotesque",system-ui,sans-serif; --body:"Inter",system-ui,-apple-system,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0e1527; --card:#17203a; --fg:#eef1f8; --muted:#9aa5c0; --line:#26314f;
+  --red:#ff4d63; --yellow:#ffcf33; --navy:#0a1020; --wave:#34405f; --wave-on:#ff4d63;
+  --chip:#3a3010; --chip-fg:#ffd75c; --head-fg:#ffffff; --head-muted:#9aa5c0; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e1527; --card:#17203a; --fg:#eef1f8; --muted:#9aa5c0; --line:#26314f;
+  --red:#ff4d63; --yellow:#ffcf33; --navy:#0a1020; --wave:#34405f; --wave-on:#ff4d63;
+  --chip:#3a3010; --chip-fg:#ffd75c; --head-fg:#ffffff; --head-muted:#9aa5c0; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.5}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+header{background:var(--navy);color:var(--head-fg);margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px);position:relative;overflow:hidden}
+header .wrap{padding-block:36px 30px;position:relative;z-index:1}
+header::after{content:attr(data-sym);position:absolute;right:-10px;bottom:-60px;font:800 220px/1 var(--display);color:var(--yellow);opacity:.08;pointer-events:none}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--yellow)}
+.eyebrow i{width:18px;height:12px;border-radius:2px;background:linear-gradient(var(--red) 0 25%,var(--yellow) 25% 75%,var(--red) 75%)}
+h1{font:800 clamp(32px,7vw,54px)/1.05 var(--display);margin:10px 0 8px;text-wrap:balance}
+h1 span{color:var(--yellow)}
+.lead{color:var(--head-muted);max-width:560px;margin:0 0 22px}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn-all{display:inline-flex;align-items:center;gap:10px;background:var(--red);color:#fff;border:0;border-radius:999px;padding:12px 20px;font:600 15px var(--body);cursor:pointer}
+.btn-all svg{width:16px;height:16px}
+.speed{display:inline-flex;background:rgba(255,255,255,.08);border-radius:999px;padding:4px}
+.speed button{border:0;background:transparent;color:var(--head-muted);font:600 13px var(--body);padding:8px 12px;border-radius:999px;cursor:pointer;font-variant-numeric:tabular-nums}
+.speed button[aria-pressed="true"]{background:var(--yellow);color:#14213d}
+.speed-label{font-size:13px;color:var(--head-muted)}
+
+main .wrap{padding-block:28px 48px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 16px 14px;display:flex;flex-direction:column;gap:12px;transition:border-color .2s,box-shadow .2s;min-width:0}
+.card.playing{border-color:var(--red);box-shadow:0 0 0 3px color-mix(in srgb,var(--red) 18%,transparent)}
+.top{display:flex;align-items:flex-start;gap:12px}
+.num{flex:none;font:800 13px/1 var(--display);background:var(--chip);color:var(--chip-fg);border-radius:8px;padding:6px 7px;font-variant-numeric:tabular-nums}
+.txt{min-width:0}
+.es{font:700 22px/1.15 var(--display);margin:0}
+.pt{color:var(--muted);font-size:14px;margin:2px 0 0}
+.player{display:flex;align-items:center;gap:12px}
+.play{flex:none;width:46px;height:46px;border-radius:50%;border:0;background:var(--navy);color:#fff;display:grid;place-items:center;cursor:pointer;transition:transform .15s,background .2s}
+:root[data-theme="dark"] .play{background:var(--yellow);color:#14213d}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .play{background:var(--yellow);color:#14213d}}
+.card.playing .play{background:var(--red);color:#fff}
+.play:active{transform:scale(.94)}
+.play svg{width:18px;height:18px}
+.play .i-pause{display:none}
+.card.playing .play .i-play{display:none}
+.card.playing .play .i-pause{display:block}
+.wave{flex:1;min-width:0;height:44px;cursor:pointer;display:block}
+.time{flex:none;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;width:34px;text-align:right}
+button:focus-visible,.wave:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+footer{color:var(--muted);font-size:13px;text-align:center;padding-block:0 32px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.back{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.1);color:var(--head-fg);border:0;border-radius:999px;padding:7px 14px 7px 10px;font:600 13px var(--body);cursor:pointer;margin-bottom:14px;text-decoration:none}
+.back svg{width:14px;height:14px}
+.topics{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.topic{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;color:var(--fg);text-decoration:none;transition:border-color .2s,transform .15s;min-width:0}
+.topic:hover{border-color:var(--red);transform:translateY(-2px)}
+.topic:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.topic .sym{position:absolute;right:12px;top:4px;font:800 64px/1 var(--display);color:var(--red);opacity:.12}
+.topic .meta{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--muted)}
+.topic .lvl{font:800 12px/1 var(--display);background:var(--chip);color:var(--chip-fg);border-radius:6px;padding:4px 6px}
+.topic h2{font:800 22px/1.15 var(--display);margin:4px 0 0;text-wrap:balance}
+.topic p{margin:0;color:var(--muted);font-size:14px}
+.topic .go{margin-top:auto;padding-top:8px;font-weight:600;font-size:14px;color:var(--red)}
+.stats{display:flex;flex-wrap:wrap;gap:18px;color:var(--head-muted);font-size:14px}
+.stats b{display:block;font:800 26px/1 var(--display);color:var(--yellow)}
+</style>
+
+<header id="hdr" data-sym="¡!"><div class="wrap" id="hdr-in"></div></header>
+<main><div class="wrap" id="main"></div></main>
+<footer><div class="wrap">Dica: ouça cada frase três vezes e repita junto com o áudio.</div></footer>
+
+<script>
+const TOPICS=[{"slug": "aeropuerto", "name": "Aeropuerto y viaje", "level": "A2", "lead": "20 frases para viajar: aeroporto, voo, bagagem, imigração e passeios no destino.", "sym": "✈", "phrases": [["Mi pasaporte, por favor", "Meu passaporte, por favor", 6.67], ["¿Dónde está el control de seguridad?", "Onde fica o controle de segurança?", 7.25], ["¿Cuál es mi puerta de embarque?", "Qual é o meu portão de embarque?", 6.58], ["Mi vuelo se retrasó", "Meu voo atrasou", 6.22], ["Perdí mi vuelo", "Perdi meu voo", 5.78], ["Mi maleta no llegó", "Minha mala não chegou", 5.93], ["Quisiera facturar mi maleta", "Gostaria de despachar minha mala", 7.15], ["¿Pasillo o ventana?", "Corredor ou janela?", 7.18], ["Voy de vacaciones", "Vou de férias", 6.1], ["Estoy aquí por trabajo", "Estou aqui a trabalho", 6.41], ["Me quedo una semana", "Vou ficar uma semana", 6.07], ["No tengo nada que declarar", "Não tenho nada a declarar", 6.67], ["¿Dónde recojo el equipaje?", "Onde pego a bagagem?", 6.79], ["¿Hay transporte al centro?", "Tem transporte para o centro?", 6.82], ["Quisiera alquilar un coche", "Gostaria de alugar um carro", 7.01], ["¿Dónde está la oficina de turismo?", "Onde fica o posto de informações turísticas?", 7.78], ["¿Hay una excursión?", "Tem alguma excursão?", 6.55], ["Quisiera reservar un tour", "Gostaria de reservar um passeio", 7.1], ["¿Me toma una foto, por favor?", "Pode tirar uma foto minha, por favor?", 7.63], ["¡Buen viaje!", "Boa viagem!", 5.76]]}, {"slug": "conversacion", "name": "Conversación básica", "level": "A1", "lead": "20 expressões curtas para responder, concordar e reagir numa conversa.", "sym": "¿!", "phrases": [["Sí", "Sim", 4.75], ["No", "Não", 4.75], ["Tal vez", "Talvez", 5.18], ["Claro", "Claro", 5.14], ["Por supuesto", "Com certeza", 5.76], ["Estoy de acuerdo", "Eu concordo", 5.98], ["No estoy de acuerdo", "Eu não concordo", 6.12], ["No sé", "Não sei", 5.02], ["No importa", "Não importa", 5.57], ["No hay problema", "Sem problema", 5.69], ["Está bien", "Está bem", 5.42], ["Me parece bien", "Acho bom / Por mim, tudo bem", 5.76], ["¿En serio?", "Sério?", 5.4], ["¿De verdad?", "De verdade? / É mesmo?", 5.45], ["¡Qué bueno!", "Que bom!", 5.35], ["¡Qué lástima!", "Que pena!", 5.86], ["Cuéntame más", "Me conta mais", 6.1], ["Estoy de acuerdo", "Eu concordo", 7.2], ["Tienes razón", "Você tem razão", 6.1], ["Me alegro mucho", "Fico muito feliz", 5.95]]}, {"slug": "compras", "name": "De compras", "level": "A2", "lead": "20 frases para usar em lojas: perguntar preço, pedir outro tamanho, pagar e trocar.", "sym": "%", "phrases": [["Solo estoy mirando", "Só estou olhando", 5.18], ["¿Cuánto cuesta esto?", "Quanto custa isto?", 5.06], ["Es muy caro", "É muito caro", 4.51], ["¿Tiene algo más barato?", "Tem algo mais barato?", 5.45], ["¿Puedo probármelo?", "Posso experimentar?", 4.99], ["¿Tiene otra talla?", "Tem outro tamanho?", 4.92], ["¿Lo tiene en azul?", "Tem em azul?", 4.97], ["Me queda grande", "Ficou grande em mim", 4.8], ["Me queda pequeño", "Ficou pequeno em mim", 5.02], ["Me lo llevo", "Vou levar", 4.49], ["¿Puedo pagar con tarjeta?", "Posso pagar com cartão?", 5.62], ["¿Me da una bolsa?", "Pode me dar uma sacola?", 5.02], ["¿Puede hacerme un descuento?", "Pode me fazer um desconto?", 5.71], ["¿Dónde está la caja?", "Onde fica o caixa?", 5.42], ["Quisiera devolver esto", "Gostaria de devolver isto", 5.66], ["¿Me puede dar el recibo?", "Pode me dar o recibo?", 5.81], ["Es un regalo", "É um presente", 5.3], ["¿Pueden envolverlo?", "Podem embrulhar?", 5.57], ["¿A qué hora cierran?", "A que horas vocês fecham?", 5.4], ["Gracias, volveré mañana", "Obrigado, volto amanhã", 6.38]]}, {"slug": "banco", "name": "Dinero y banco", "level": "A2", "lead": "20 frases para lidar com dinheiro: sacar, trocar moeda, pagar, pedir troco e resolver problemas no banco.", "sym": "$", "phrases": [["¿Dónde hay un cajero?", "Onde tem um caixa eletrônico?", 5.45], ["Quisiera sacar dinero", "Gostaria de sacar dinheiro", 5.86], ["Quisiera cambiar dinero", "Gostaria de trocar dinheiro", 6.1], ["¿Cuál es el tipo de cambio?", "Qual é a taxa de câmbio?", 5.93], ["Pago en efectivo", "Pago em dinheiro", 5.54], ["Pago con tarjeta", "Pago com cartão", 5.54], ["¿Tiene cambio?", "Tem troco?", 5.06], ["Me falta dinero", "Está faltando dinheiro", 5.33], ["No tengo suelto", "Não tenho trocado", 5.45], ["Quisiera abrir una cuenta", "Gostaria de abrir uma conta", 6.29], ["Hago una transferencia", "Faço uma transferência", 5.98], ["¿Cuánto es la comisión?", "Quanto é a taxa?", 5.86], ["Ahorro cada mes", "Economizo todo mês", 5.45], ["Gasto demasiado", "Gasto demais", 5.86], ["Es muy caro para mí", "É muito caro para mim", 5.59], ["Está en oferta", "Está em promoção", 5.9], ["Necesito un recibo", "Preciso de um recibo", 6.34], ["Perdí mi tarjeta", "Perdi meu cartão", 5.93], ["Bloquee mi tarjeta, por favor", "Bloqueie meu cartão, por favor", 7.25], ["Gracias, quédese con el cambio", "Obrigado, fique com o troco", 7.03]]}, {"slug": "disculpas", "name": "Disculpas y agradecimientos", "level": "A1", "lead": "20 frases para pedir desculpas, agradecer e responder com educação.", "sym": "♥", "phrases": [["Lo siento", "Sinto muito", 6.43], ["Perdón por llegar tarde", "Desculpe pelo atraso", 7.15], ["Fue sin querer", "Foi sem querer", 6.41], ["Fue mi culpa", "Foi culpa minha", 6.29], ["No pasa nada", "Não tem problema", 6.43], ["Está todo bien", "Está tudo bem", 7.99], ["Te pido disculpas", "Peço desculpas a você", 7.06], ["Gracias por tu ayuda", "Obrigado pela sua ajuda", 7.01], ["Te lo agradezco", "Agradeço a você", 7.08], ["Eres muy amable", "Você é muito gentil", 7.03], ["Fue un placer", "Foi um prazer", 6.43], ["No hay de qué", "Não há de quê", 6.36], ["Gracias por todo", "Obrigado por tudo", 6.84], ["Muy amable de su parte", "Muito gentil da sua parte", 7.51], ["¡Qué amable!", "Que gentil!", 6.19], ["Estoy muy agradecido", "Estou muito agradecido", 7.56], ["Gracias por venir", "Obrigado por vir", 7.22], ["Gracias por esperar", "Obrigado por esperar", 7.49], ["Perdone la molestia", "Desculpe o incômodo", 7.51], ["Disculpa la demora", "Desculpa a demora", 7.01]]}, {"slug": "clima", "name": "El clima", "level": "A1", "lead": "20 frases para falar do tempo: sol, chuva, frio, calor e as estações do ano.", "sym": "☀", "phrases": [["¿Qué tiempo hace?", "Como está o tempo?", 4.49], ["Hace sol", "Está fazendo sol", 4.13], ["Hace calor", "Está calor", 4.42], ["Hace frío", "Está frio", 4.51], ["Hace viento", "Está ventando", 4.49], ["Está nublado", "Está nublado", 4.78], ["Está lloviendo", "Está chovendo", 4.97], ["Va a llover", "Vai chover", 4.25], ["Llueve mucho", "Chove muito", 4.51], ["Hay tormenta", "Tem tempestade", 4.51], ["Hay niebla", "Tem neblina", 4.44], ["Está nevando", "Está nevando", 4.85], ["Hace buen tiempo", "O tempo está bom", 4.78], ["Hace mal tiempo", "O tempo está ruim", 4.97], ["¡Qué calor hace hoy!", "Que calor está fazendo hoje!", 5.02], ["Llevo paraguas por si acaso", "Levo guarda-chuva por via das dúvidas", 6.41], ["Mañana hará sol", "Amanhã vai fazer sol", 5.54], ["Es la temporada de lluvias", "É a temporada de chuvas", 6.24], ["En verano hace mucho calor", "No verão faz muito calor", 6.1], ["Me gusta el otoño", "Eu gosto do outono", 5.26]]}, {"slug": "emociones", "name": "Emociones y sentimientos", "level": "A1", "lead": "20 frases para dizer como você está e como se sente: alegria, cansaço, medo, fome e mais.", "sym": "☺", "phrases": [["Estoy contento", "Estou contente", 6.26], ["Estoy muy contento", "Estou muito contente", 6.31], ["Estoy triste", "Estou triste", 6.26], ["Estoy cansado", "Estou cansado", 6.34], ["Estoy nervioso", "Estou nervoso", 6.58], ["Estoy preocupado", "Estou preocupado", 6.55], ["Estoy enfadado", "Estou bravo", 6.53], ["Tengo miedo", "Estou com medo", 5.93], ["Tengo sueño", "Estou com sono", 6.14], ["Tengo hambre", "Estou com fome", 6.05], ["Tengo sed", "Estou com sede", 5.86], ["Tengo frío", "Estou com frio", 6.12], ["Tengo calor", "Estou com calor", 5.98], ["Me siento solo", "Eu me sinto sozinho", 6.5], ["Me siento mal", "Eu me sinto mal", 6.26], ["Estoy aburrido", "Estou entediado", 6.74], ["Estoy emocionado", "Estou animado", 7.18], ["¡Qué sorpresa!", "Que surpresa!", 6.62], ["No te preocupes", "Não se preocupe", 6.86], ["Todo va a salir bien", "Tudo vai dar certo", 6.94]]}, {"slug": "en-casa", "name": "En casa", "level": "A1", "lead": "20 frases do dia a dia em casa: receber visitas, cozinhar, arrumar e falar da rotina.", "sym": "⌂", "phrases": [["Bienvenido a mi casa", "Bem-vindo à minha casa", 5.14], ["Siéntete como en casa", "Sinta-se em casa", 5.4], ["Esta es la cocina", "Esta é a cozinha", 4.97], ["Mi habitación está arriba", "Meu quarto fica lá em cima", 5.57], ["Voy a cocinar", "Vou cozinhar", 4.66], ["Pongo la mesa", "Arrumo a mesa", 4.68], ["La cena está lista", "O jantar está pronto", 5.4], ["Lavo los platos", "Lavo a louça", 4.66], ["Limpio la casa", "Limpo a casa", 4.78], ["Saco la basura", "Tiro o lixo", 4.87], ["Abre la ventana", "Abra a janela", 4.78], ["Cierra la puerta", "Feche a porta", 4.85], ["Apaga la luz", "Apague a luz", 4.73], ["Enciende la televisión", "Ligue a televisão", 5.64], ["¿Dónde están las llaves?", "Onde estão as chaves?", 5.33], ["Voy a ducharme", "Vou tomar banho", 5.06], ["Me acuesto temprano", "Vou dormir cedo", 5.62], ["Me levanto a las siete", "Eu me levanto às sete", 5.69], ["Estoy en casa", "Estou em casa", 5.26], ["Vuelvo enseguida", "Volto já", 5.11]]}, {"slug": "hotel", "name": "En el hotel", "level": "A2", "lead": "20 frases para a hospedagem: fazer check-in, pedir o que precisa, resolver problemas no quarto e fazer o check-out.", "sym": "★", "phrases": [["Tengo una reserva", "Tenho uma reserva", 5.28], ["Quisiera una habitación", "Gostaria de um quarto", 6.14], ["¿Tiene una habitación libre?", "Tem um quarto livre?", 5.62], ["¿Cuánto cuesta por noche?", "Quanto custa por noite?", 5.42], ["¿Incluye el desayuno?", "Inclui o café da manhã?", 5.45], ["¿A qué hora es el desayuno?", "A que horas é o café da manhã?", 5.64], ["¿A qué hora es la salida?", "A que horas é o check-out?", 5.62], ["La llave, por favor", "A chave, por favor", 5.26], ["La habitación está sucia", "O quarto está sujo", 5.86], ["No funciona el aire acondicionado", "O ar-condicionado não funciona", 6.6], ["No hay agua caliente", "Não tem água quente", 5.21], ["Necesito una toalla", "Preciso de uma toalha", 5.62], ["¿Puedo dejar mi equipaje?", "Posso deixar minha bagagem?", 5.83], ["¿Hay ascensor?", "Tem elevador?", 4.75], ["¿Cuál es la contraseña del wifi?", "Qual é a senha do wi-fi?", 6.02], ["Quisiera quedarme una noche más", "Gostaria de ficar mais uma noite", 6.7], ["Quisiera cambiar de habitación", "Gostaria de trocar de quarto", 6.65], ["¿Pueden llamarme un taxi?", "Podem chamar um táxi para mim?", 6.1], ["La habitación es muy ruidosa", "O quarto é muito barulhento", 6.48], ["Todo estuvo perfecto", "Estava tudo perfeito", 6.77]]}, {"slug": "restaurante", "name": "En el restaurante", "level": "A1", "lead": "Frases para pedir mesa, fazer o pedido, falar de restrições alimentares e pagar a conta.", "sym": "☕", "phrases": [["Una mesa para dos", "Uma mesa para dois", 6.72, 1], ["La carta, por favor", "O cardápio, por favor", 5.95, 2], ["¿Cuál es la especialidad de la casa?", "Qual é a especialidade da casa?", 6.91, 3], ["Quisiera una sopa", "Gostaria de uma sopa", 5.9, 4], ["Quiero agua sin gas", "Quero água sem gás", 5.98, 5], ["Un café con leche", "Um café com leite", 6.77, 6], ["Soy vegetariano", "Sou vegetariano", 5.93, 7], ["Soy alérgico a las nueces", "Sou alérgico a nozes", 6.43, 8], ["Sin cebolla, por favor", "Sem cebola, por favor", 6.48, 9], ["¿Qué lleva este plato?", "O que vai neste prato?", 5.93, 10], ["Está delicioso", "Está delicioso", 3.84, 11], ["Está muy picante", "Está muito apimentado", 5.76, 12], ["Falta sal", "Falta sal", 5.23, 13], ["La cuenta, por favor", "A conta, por favor", 6.31, 14], ["¿Se puede pagar con tarjeta?", "Dá para pagar com cartão?", 6.38, 15], ["¿Está incluida la propina?", "A gorjeta está incluída?", 6.74, 16], ["Todo estuvo muy rico", "Estava tudo muito gostoso", 6.74, 17], ["Quisiera el postre", "Gostaria da sobremesa", 8.5, 18], ["Para llevar, por favor", "Para viagem, por favor", 6.6, 19], ["¿Tienen menú del día?", "Vocês têm prato do dia?", 6.02, 20]]}, {"slug": "estudios", "name": "Estudios y aprendizaje", "level": "A1", "lead": "20 frases para falar da sua rotina de estudos, provas, dificuldades e progresso no idioma.", "sym": "✎", "phrases": [["Estudio español", "Estudo espanhol", 6.31], ["Tengo clase", "Tenho aula", 6.65], ["Tengo un examen", "Tenho uma prova", 6.29], ["Aprobé el examen", "Passei na prova", 6.46], ["Estoy aprendiendo mucho", "Estou aprendendo muito", 6.96], ["Practico todos los días", "Pratico todos os dias", 7.03], ["Leo un libro en español", "Leio um livro em espanhol", 6.96], ["Escucho música en español", "Escuto música em espanhol", 7.34], ["Veo series con subtítulos", "Vejo séries com legendas", 7.2], ["Escribo un diario", "Escrevo um diário", 6.58], ["Me cuesta la pronunciación", "Tenho dificuldade com a pronúncia", 6.98], ["La gramática es difícil", "A gramática é difícil", 7.18], ["Quiero hablar con fluidez", "Quero falar com fluência", 6.91], ["¿Puedes corregirme?", "Pode me corrigir?", 6.65], ["Cometí un error", "Cometi um erro", 6.31], ["Voy a repasar", "Vou revisar", 6.53], ["Necesito más vocabulario", "Preciso de mais vocabulário", 7.73], ["Hago ejercicios", "Faço exercícios", 6.98], ["Tengo que estudiar más", "Tenho que estudar mais", 7.15], ["Voy mejorando poco a poco", "Vou melhorando aos poucos", 7.37]]}, {"slug": "familia", "name": "Familia y amigos", "level": "A1", "lead": "20 frases para apresentar sua família, falar dos amigos e demonstrar carinho.", "sym": "&", "phrases": [["Esta es mi familia", "Esta é minha família", 6.02], ["Tengo una hermana", "Tenho uma irmã", 6.36], ["Mi padre trabaja mucho", "Meu pai trabalha muito", 6.12], ["Mi madre cocina muy bien", "Minha mãe cozinha muito bem", 6.46], ["Mis abuelos viven cerca", "Meus avós moram perto", 6.65], ["Tengo dos primos", "Tenho dois primos", 5.95], ["Mi esposo es muy amable", "Meu marido é muito gentil", 6.65], ["Tengo un hijo pequeño", "Tenho um filho pequeno", 6.14], ["Somos una familia grande", "Somos uma família grande", 6.79], ["Mi mejor amigo vive cerca", "Meu melhor amigo mora perto", 6.82], ["Nos conocemos desde niños", "Nós nos conhecemos desde crianças", 6.7], ["Salgo con mis amigos", "Saio com meus amigos", 6.24], ["Me llevo bien con mis vecinos", "Me dou bem com meus vizinhos", 6.74], ["Te extraño mucho", "Sinto muito a sua falta", 6.17], ["Te quiero mucho", "Gosto muito de você", 5.59], ["Eres muy importante para mí", "Você é muito importante para mim", 7.03], ["¿Quedamos el sábado?", "Vamos nos ver no sábado?", 6.55], ["Es un buen amigo", "É um bom amigo", 6.22], ["Somos como hermanos", "Somos como irmãos", 6.62], ["Siempre cuento contigo", "Sempre conto com você", 6.48]]}, {"slug": "frases", "name": "Frases de cada día", "level": "A1", "lead": "20 expressões curtas que os nativos usam o tempo todo no dia a dia.", "sym": "!", "phrases": [["¡Qué bien!", "Que bom!", 5.04], ["¡Qué rico!", "Que delícia!", 5.06], ["¡Qué susto!", "Que susto!", 5.23], ["¡Qué suerte!", "Que sorte!", 5.54], ["¡Qué pena!", "Que pena!", 5.21], ["¡Ánimo!", "Força! / Ânimo!", 5.06], ["¡Felicidades!", "Parabéns!", 5.81], ["¡Buen provecho!", "Bom apetite!", 5.42], ["¡Salud!", "Saúde!", 4.97], ["¡Cuidado!", "Cuidado!", 5.14], ["¡Date prisa!", "Apresse-se!", 5.62], ["Espera un momento", "Espera um momento", 6.05], ["¡Vamos!", "Vamos!", 5.14], ["¡Ya voy!", "Já vou!", 5.4], ["¡Qué día!", "Que dia!", 5.3], ["Estoy de vacaciones", "Estou de férias", 6.67], ["Más vale tarde que nunca", "Antes tarde do que nunca", 6.89], ["Todo está bien", "Está tudo bem", 6.07], ["¡Hasta pronto!", "Até logo!", 5.9], ["¡Que te vaya bien!", "Que tudo dê certo pra você!", 5.78]]}, {"slug": "gustos", "name": "Gustos y opiniones", "level": "A2", "lead": "20 frases para dizer do que você gosta, dar sua opinião e perguntar a dos outros.", "sym": "?", "phrases": [["Me gusta el cine", "Gosto de cinema", 5.9], ["Me encanta bailar", "Adoro dançar", 5.76], ["No me gusta el frío", "Não gosto do frio", 6.02], ["Prefiero el café", "Prefiro café", 5.93], ["Mi comida favorita es la pizza", "Minha comida favorita é pizza", 7.34], ["Me gustan los animales", "Gosto de animais", 6.43], ["Creo que es una buena idea", "Acho que é uma boa ideia", 6.84], ["Pienso que tienes razón", "Acho que você tem razão", 6.24], ["En mi opinión, es difícil", "Na minha opinião, é difícil", 6.82], ["Para mí es fácil", "Para mim é fácil", 6.46], ["No me interesa", "Não me interessa", 5.81], ["Me da igual", "Tanto faz", 5.47], ["Me parece interesante", "Acho interessante", 6.55], ["Estoy a favor", "Sou a favor", 6.02], ["Estoy en contra", "Sou contra", 6.02], ["No creo que sea cierto", "Não acho que seja verdade", 6.89], ["Depende", "Depende", 5.81], ["¿Qué opinas?", "O que você acha?", 5.81], ["¿Qué prefieres?", "O que você prefere?", 5.93], ["Me gusta mucho", "Gosto muito", 7.03]]}, {"slug": "invitaciones", "name": "Invitaciones y planes", "level": "A2", "lead": "20 frases para convidar, aceitar ou recusar convites e combinar horário e lugar.", "sym": "✉", "phrases": [["¿Quieres venir conmigo?", "Quer vir comigo?", 5.59], ["¿Quieres tomar un café?", "Quer tomar um café?", 6.31], ["¿Vamos al cine?", "Vamos ao cinema?", 5.88], ["Me encantaría", "Eu adoraria", 6.1], ["Claro, con gusto", "Claro, com prazer", 6.62], ["Lo siento, no puedo", "Desculpe, não posso", 6.6], ["Tengo otro compromiso", "Tenho outro compromisso", 6.84], ["¿Qué haces el sábado?", "O que você vai fazer no sábado?", 6.14], ["¿Dónde quedamos?", "Onde nos encontramos?", 6.12], ["Quedamos a las ocho", "Combinamos às oito", 6.34], ["Te recojo en tu casa", "Te pego na sua casa", 6.67], ["¿A qué hora?", "A que horas?", 6.38], ["¿Llevo algo?", "Levo alguma coisa?", 5.66], ["Vamos a la playa", "Vamos à praia", 6.41], ["Podemos cenar juntos", "Podemos jantar juntos", 6.77], ["Tengo una idea", "Tenho uma ideia", 6.6], ["¿Qué te parece?", "O que você acha?", 6.72], ["Me parece perfecto", "Acho perfeito", 6.79], ["Nos vemos allí", "Nos vemos lá", 6.31], ["Gracias por invitarme", "Obrigado por me convidar", 6.84]]}, {"slug": "numeros", "name": "Números, hora y fecha", "level": "A1", "lead": "20 frases para perguntar e dizer as horas, os dias, datas, preços e quantidades.", "sym": "#", "phrases": [["¿Qué hora es?", "Que horas são?", 6.1], ["Son las tres", "São três horas", 5.76], ["Es la una", "É uma hora", 5.54], ["Son las cinco y media", "São cinco e meia", 6.7], ["Son las seis y cuarto", "São seis e quinze", 6.91], ["¿A qué hora llegas?", "A que horas você chega?", 6.65], ["Llego a las ocho", "Chego às oito", 6.17], ["¿Qué día es hoy?", "Que dia é hoje?", 6.19], ["Hoy es lunes", "Hoje é segunda-feira", 6.31], ["Mañana es martes", "Amanhã é terça-feira", 6.55], ["Mi cumpleaños es en mayo", "Meu aniversário é em maio", 7.03], ["Nací en mil novecientos noventa", "Nasci em mil novecentos e noventa", 7.61], ["Tengo diez euros", "Tenho dez euros", 6.38], ["Cuesta veinte pesos", "Custa vinte pesos", 6.77], ["Somos cuatro personas", "Somos quatro pessoas", 6.79], ["Es mi segundo día", "É meu segundo dia", 6.84], ["Falta una hora", "Falta uma hora", 6.65], ["Llegué hace dos días", "Cheguei há dois dias", 6.98], ["Estaré aquí una semana", "Vou ficar aqui uma semana", 7.13], ["Es temprano", "É cedo", 6.0]]}, {"slug": "ayuda", "name": "Pedir ayuda y no entender", "level": "A1", "lead": "20 frases para pedir ajuda, pedir que repitam e dizer quando você não entendeu.", "sym": "¿?", "phrases": [["No entiendo", "Não entendo", 6.0], ["¿Puedes repetir, por favor?", "Pode repetir, por favor?", 7.27], ["Más despacio, por favor", "Mais devagar, por favor", 7.22], ["¿Cómo se dice esto en español?", "Como se diz isso em espanhol?", 7.39], ["¿Qué significa esta palabra?", "O que significa esta palavra?", 7.37], ["¿Puedes ayudarme?", "Pode me ajudar?", 6.53], ["Necesito ayuda", "Preciso de ajuda", 6.55], ["¿Hablas inglés?", "Você fala inglês?", 6.1], ["Hablo poco español", "Falo pouco espanhol", 6.65], ["¿Puedes escribirlo?", "Pode escrever?", 6.62], ["No sé cómo decirlo", "Não sei como dizer", 6.67], ["Perdón, no entendí", "Desculpe, não entendi", 7.08], ["¿Qué quieres decir?", "O que você quer dizer?", 6.24], ["Ahora entiendo", "Agora entendo", 6.55], ["¿Puedes explicarlo otra vez?", "Pode explicar de novo?", 7.39], ["¿Cómo se escribe?", "Como se escreve?", 6.86], ["¿Cómo se pronuncia?", "Como se pronuncia?", 7.01], ["Estoy perdido", "Estou perdido", 6.79], ["No encuentro mi teléfono", "Não encontro meu telefone", 7.51], ["Un momento, por favor", "Um momento, por favor", 7.2]]}, {"slug": "preguntas", "name": "Preguntas útiles", "level": "A1", "lead": "20 perguntas essenciais para se virar na rua, em lojas e em viagens.", "sym": "¿", "phrases": [["¿Dónde está el baño?", "Onde fica o banheiro?", 5.71], ["¿Cuánto cuesta?", "Quanto custa?", 5.35], ["¿Cuánto es?", "Quanto é?", 4.97], ["¿Qué es esto?", "O que é isto?", 5.14], ["¿Quién es?", "Quem é?", 4.87], ["¿Cuándo sale?", "Quando sai?", 5.28], ["¿Por qué?", "Por quê?", 5.09], ["¿Cómo llego allí?", "Como chego lá?", 5.45], ["¿Está lejos?", "É longe?", 5.45], ["¿Está cerca?", "É perto?", 5.33], ["¿Puedo entrar?", "Posso entrar?", 5.26], ["¿Puedo sentarme aquí?", "Posso me sentar aqui?", 6.0], ["¿Hay wifi?", "Tem wi-fi?", 4.92], ["¿Cuál es la contraseña?", "Qual é a senha?", 6.26], ["¿Tiene un mapa?", "Você tem um mapa?", 5.35], ["¿Qué recomienda?", "O que você recomenda?", 5.83], ["¿Hay descuento?", "Tem desconto?", 5.95], ["¿Aceptan tarjeta?", "Aceitam cartão?", 6.26], ["¿Dónde puedo cambiar dinero?", "Onde posso trocar dinheiro?", 6.86], ["¿Qué pasa?", "O que está acontecendo?", 5.09]]}, {"slug": "presentarse", "name": "Presentarse", "level": "A1", "lead": "20 frases para se apresentar, dizer de onde você é e apresentar outras pessoas.", "sym": "☻", "phrases": [["Me llamo Ana", "Meu nome é Ana", 4.9], ["¿Cómo te llamas?", "Como você se chama?", 4.87], ["Soy de Brasil", "Sou do Brasil", 4.97], ["¿De dónde eres?", "De onde você é?", 5.11], ["Vivo en Bahía", "Moro na Bahia", 5.23], ["Tengo veinticinco años", "Tenho vinte e cinco anos", 5.95], ["¿Cuántos años tienes?", "Quantos anos você tem?", 5.62], ["Soy estudiante", "Sou estudante", 5.16], ["Trabajo en una oficina", "Trabalho em um escritório", 5.93], ["Estoy casado", "Sou casado", 5.11], ["Estoy soltera", "Sou solteira", 5.14], ["Tengo dos hermanos", "Tenho dois irmãos", 5.76], ["Hablo un poco de español", "Falo um pouco de espanhol", 5.81], ["Estoy aprendiendo español", "Estou aprendendo espanhol", 6.36], ["Mi idioma es el portugués", "Meu idioma é o português", 6.07], ["Esta es mi amiga", "Esta é minha amiga", 5.64], ["Este es mi hermano", "Este é meu irmão", 5.78], ["Te presento a mi madre", "Te apresento minha mãe", 6.22], ["Soy muy feliz de estar aquí", "Estou muito feliz de estar aqui", 6.55], ["Es mi primera vez aquí", "É minha primeira vez aqui", 5.78]]}, {"slug": "salud", "name": "Salud y emergencias", "level": "A2", "lead": "20 frases para pedir ajuda médica, descrever sintomas e agir em emergências.", "sym": "✚", "phrases": [["Necesito un médico", "Preciso de um médico", 6.29], ["Me siento mal", "Eu me sinto mal", 5.64], ["Me duele la cabeza", "Minha cabeça dói", 6.05], ["Me duele el estómago", "Meu estômago dói", 6.41], ["Tengo fiebre", "Estou com febre", 6.1], ["Tengo tos", "Estou com tosse", 5.5], ["Soy alérgico a la penicilina", "Sou alérgico a penicilina", 7.3], ["¿Dónde está la farmacia?", "Onde fica a farmácia?", 6.41], ["Necesito esta medicina", "Preciso deste remédio", 6.91], ["Llame a una ambulancia", "Chame uma ambulância", 6.74], ["Es una emergencia", "É uma emergência", 6.36], ["Me caí", "Eu caí", 5.45], ["Estoy embarazada", "Estou grávida", 6.12], ["Tengo diabetes", "Tenho diabetes", 6.31], ["No puedo respirar", "Não consigo respirar", 6.55], ["Me robaron el bolso", "Roubaram minha bolsa", 6.7], ["Llame a la policía", "Chame a polícia", 6.86], ["Perdí mi pasaporte", "Perdi meu passaporte", 6.77], ["Necesito un intérprete", "Preciso de um intérprete", 7.2], ["Ya me siento mejor", "Já me sinto melhor", 6.46]]}, {"slug": "saludos", "name": "Saludos y cortesía", "level": "A1", "lead": "20 frases para cumprimentar, se despedir e ser educado no dia a dia.", "sym": "☺", "phrases": [["Hola, ¿cómo estás?", "Oi, como você está?", 3.98], ["Buenos días", "Bom dia", 3.43], ["Buenas tardes", "Boa tarde", 3.5], ["Buenas noches", "Boa noite", 3.79], ["¿Qué tal?", "Como vai?", 3.12], ["Mucho gusto", "Muito prazer", 3.43], ["Encantado de conocerte", "Prazer em te conhecer", 4.15], ["Bienvenido", "Bem-vindo", 3.34], ["Hasta luego", "Até logo", 3.38], ["Hasta mañana", "Até amanhã", 3.58], ["Nos vemos pronto", "Nos vemos em breve", 3.62], ["Que tengas un buen día", "Tenha um bom dia", 4.01], ["Con permiso", "Com licença", 3.48], ["Por favor", "Por favor", 3.38], ["Gracias", "Obrigado", 3.36], ["Muchas gracias", "Muito obrigado", 3.82], ["De nada", "De nada", 3.48], ["Perdón", "Desculpe", 3.46], ["Disculpe", "Com licença / Desculpe", 3.58], ["Salud", "Saúde", 3.24]]}, {"slug": "tecnologia", "name": "Tecnología", "level": "A2", "lead": "20 frases para falar de celular, internet, aplicativos e problemas técnicos.", "sym": "@", "phrases": [["¿Tienes WhatsApp?", "Você tem WhatsApp?", 4.87], ["Mi móvil no funciona", "Meu celular não funciona", 5.76], ["No tengo batería", "Estou sem bateria", 5.3], ["¿Hay un cargador?", "Tem um carregador?", 5.06], ["Necesito conectarme a internet", "Preciso me conectar à internet", 6.62], ["La conexión es lenta", "A conexão está lenta", 5.88], ["Descargo la aplicación", "Baixo o aplicativo", 6.14], ["Subo una foto", "Subo uma foto", 5.21], ["Te envío el enlace", "Te envio o link", 5.71], ["Olvidé mi contraseña", "Esqueci minha senha", 5.86], ["Voy a reiniciar el ordenador", "Vou reiniciar o computador", 6.36], ["Se bloqueó la pantalla", "A tela travou", 5.95], ["Imprime este documento", "Imprima este documento", 6.07], ["Guarda el archivo", "Salve o arquivo", 5.76], ["Haz clic aquí", "Clique aqui", 5.18], ["Actualizo el sistema", "Atualizo o sistema", 6.24], ["Hago una videollamada", "Faço uma videochamada", 6.24], ["Comparto la pantalla", "Compartilho a tela", 6.24], ["Mándame la foto", "Me mande a foto", 5.71], ["Apago el móvil", "Desligo o celular", 5.52]]}, {"slug": "telefono", "name": "Teléfono y mensajes", "level": "A2", "lead": "20 frases para atender ligações, deixar recados e conversar por mensagem.", "sym": "☎", "phrases": [["Diga", "Alô / Pois não", 4.94], ["¿Quién habla?", "Quem fala?", 5.3], ["Soy Ana", "Aqui é a Ana", 5.28], ["¿Puedo hablar con Luis?", "Posso falar com o Luis?", 6.38], ["Espere en la línea", "Aguarde na linha", 7.46], ["No está en este momento", "Não está no momento", 6.7], ["¿Quiere dejar un mensaje?", "Quer deixar um recado?", 6.77], ["Te llamo luego", "Te ligo depois", 5.93], ["Llámame cuando puedas", "Me ligue quando puder", 6.72], ["Se cortó la llamada", "A ligação caiu", 6.31], ["No tengo señal", "Estou sem sinal", 6.1], ["Mi batería se acaba", "Minha bateria está acabando", 6.41], ["Te escribo por WhatsApp", "Te escrevo pelo WhatsApp", 6.72], ["Te envié un mensaje", "Te enviei uma mensagem", 6.91], ["Recibí tu mensaje", "Recebi sua mensagem", 6.55], ["Te paso mi número", "Te passo meu número", 6.55], ["¿Cuál es tu número?", "Qual é o seu número?", 6.5], ["Habla más alto", "Fale mais alto", 7.51], ["Te oigo mal", "Estou te ouvindo mal", 6.26], ["Gracias por llamar", "Obrigado por ligar", 6.43]]}, {"slug": "trabajo", "name": "Trabajo y oficina", "level": "A2", "lead": "20 frases para falar do seu trabalho, reuniões, colegas e tarefas do escritório.", "sym": "▣", "phrases": [["¿A qué te dedicas?", "O que você faz da vida?", 5.64], ["Soy ingeniero", "Sou engenheiro", 5.62], ["Trabajo desde casa", "Trabalho de casa", 6.24], ["Tengo una reunión a las diez", "Tenho uma reunião às dez", 6.91], ["Mi jefe está ocupado", "Meu chefe está ocupado", 6.38], ["Mis compañeros son simpáticos", "Meus colegas são simpáticos", 7.15], ["Entrego el informe hoy", "Entrego o relatório hoje", 6.89], ["¿Puedes enviarme el archivo?", "Pode me enviar o arquivo?", 6.5], ["Te mando un correo", "Te mando um e-mail", 6.05], ["Estoy en una videollamada", "Estou em uma videochamada", 6.55], ["Necesito más tiempo", "Preciso de mais tempo", 6.19], ["Hoy salgo temprano", "Hoje saio cedo", 6.22], ["Mañana tengo el día libre", "Amanhã tenho o dia de folga", 6.94], ["Busco trabajo", "Procuro emprego", 5.98], ["Mi sueldo es bueno", "Meu salário é bom", 6.05], ["Hay mucho trabajo", "Tem muito trabalho", 6.22], ["Terminamos el proyecto", "Terminamos o projeto", 7.03], ["Vamos a empezar", "Vamos começar", 6.31], ["Estoy de acuerdo", "Eu concordo", 7.2], ["Gracias por su tiempo", "Obrigado pelo seu tempo", 6.46]]}, {"slug": "transporte", "name": "Transporte y direcciones", "level": "A2", "lead": "20 frases para se locomover: pedir direções, comprar passagens e usar ônibus, metrô e táxi.", "sym": "➜", "phrases": [["¿Dónde está la estación?", "Onde fica a estação?", 6.55], ["¿Cómo llego al centro?", "Como chego ao centro?", 6.53], ["Siga todo recto", "Siga em frente", 6.41], ["Gire a la derecha", "Vire à direita", 6.43], ["Gire a la izquierda", "Vire à esquerda", 6.74], ["Está a dos cuadras", "Fica a duas quadras", 6.65], ["Está al lado del banco", "Fica ao lado do banco", 6.94], ["Está enfrente del parque", "Fica em frente ao parque", 6.89], ["Un billete a Madrid, por favor", "Uma passagem para Madri, por favor", 7.46], ["¿A qué hora sale el tren?", "A que horas sai o trem?", 6.89], ["¿De qué andén sale?", "De qual plataforma sai?", 6.41], ["¿Dónde para el autobús?", "Onde o ônibus para?", 6.79], ["Voy en metro", "Vou de metrô", 6.07], ["¿Cuánto cuesta el taxi?", "Quanto custa o táxi?", 7.03], ["Pare aquí, por favor", "Pare aqui, por favor", 6.74], ["Me equivoqué de camino", "Errei o caminho", 6.98], ["¿Puede mostrar en el mapa?", "Pode mostrar no mapa?", 7.56], ["¿Es lejos de aquí?", "É longe daqui?", 6.77], ["Me bajo en la próxima", "Desço na próxima", 7.15], ["Perdí el autobús", "Perdi o ônibus", 6.6]]}];
+
+const BARS=48;
+const hdr=document.getElementById('hdr'),hdrIn=document.getElementById('hdr-in'),main=document.getElementById('main');
+const audio=new Audio();audio.preload="auto";
+let rate=1,current=-1,queue=false,cards=[],topic=null,waveToken=0;
+const fmt=s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function fakePeaks(seed){let x=seed*9301+49297,a=[];for(let i=0;i<BARS;i++){x=(x*9301+49297)%233280;const env=Math.sin(Math.PI*(i+1)/(BARS+1));a.push(.25+.75*env*(.45+.55*x/233280))}return a}
+const flag='<span class="eyebrow"><i></i>';
+
+function renderHome(){
+  stopAll();topic=null;cards=[];hdr.dataset.sym="¡!";document.title="Español en Audio";
+  const total=TOPICS.reduce((a,t)=>a+t.phrases.length,0);
+  hdrIn.innerHTML=`${flag}Áudios para praticar</span>
+  <h1>Español en <span>audio</span></h1>
+  <p class="lead">Frases do dia a dia em espanhol, separadas por tema. Escolha um tópico, toque no play, ouça e repita em voz alta.</p>
+  <div class="stats"><div><b>${TOPICS.length}</b>tópicos</div><div><b>${total}</b>áudios</div><div><b>A1–A2</b>níveis</div></div>`;
+  main.innerHTML='<div class="topics">'+TOPICS.map((t,i)=>`<a class="topic" href="#${t.slug}">
+    <span class="sym" aria-hidden="true">${esc(t.sym)}</span>
+    <span class="meta"><span class="lvl">${t.level}</span>${t.phrases.length} áudios</span>
+    <h2 lang="es">${esc(t.name)}</h2><p>${esc(t.lead)}</p><span class="go">Abrir tópico →</span></a>`).join('')+'</div>';
+}
+
+function renderTopic(t){
+  stopAll();topic=t;current=-1;queue=false;hdr.dataset.sym=t.sym;document.title=t.name+" · Español en Audio";
+  hdrIn.innerHTML=`<a class="back" href="#"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg>Todos os tópicos</a><br>
+  ${flag}Áudios · Nível ${t.level}</span>
+  <h1 lang="es">${esc(t.name)}</h1>
+  <p class="lead">${esc(t.lead)} Toque no play, ouça e repita em voz alta.</p>
+  <div class="controls">
+    <button class="btn-all" id="btn-all" type="button"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 2.5v11l10-5.5z"/></svg><span>Ouvir todas em sequência</span></button>
+    <span class="speed-label">Velocidade</span>
+    <div class="speed" role="group" aria-label="Velocidade">${[["0.75","0,75×"],["1","1×"],["1.25","1,25×"]].map(([r,l])=>`<button type="button" data-rate="${r}" aria-pressed="${parseFloat(r)===rate}">${l}</button>`).join('')}</div>
+  </div>`;
+  main.innerHTML='<div class="grid" id="grid"></div>';
+  const grid=document.getElementById('grid');cards=[];
+  t.phrases.forEach(([es,pt,dur,num],i)=>{
+    const n=String(num||i+1).padStart(2,"0");
+    const el=document.createElement('article');el.className='card';
+    el.innerHTML=`<div class="top"><span class="num">${n}</span><div class="txt"><p class="es" lang="es">${esc(es)}</p><p class="pt">${esc(pt)}</p></div></div>
+    <div class="player"><button class="play" type="button" aria-label="Ouvir: ${esc(es)}">
+    <svg class="i-play" viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9.5-5.5z"/></svg>
+    <svg class="i-pause" viewBox="0 0 16 16" fill="currentColor"><rect x="3.5" y="2.5" width="3" height="11" rx="1"/><rect x="9.5" y="2.5" width="3" height="11" rx="1"/></svg></button>
+    <canvas class="wave" tabindex="0" role="slider" aria-label="Posição do áudio ${n}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></canvas>
+    <span class="time">${fmt(dur)}</span></div>`;
+    grid.appendChild(el);
+    const c={el,src:`audios/${t.slug}/${n}.mp3`,dur,peaks:fakePeaks(i+3),prog:0,canvas:el.querySelector('.wave'),time:el.querySelector('.time')};
+    cards.push(c);
+    el.querySelector('.play').addEventListener('click',()=>{queue=false;updateAllBtn();toggle(i)});
+    c.canvas.addEventListener('click',e=>{const r=c.canvas.getBoundingClientRect();playAt(i,Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)))});
+    c.canvas.addEventListener('keydown',e=>{
+      if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();const p=(current===i&&audio.duration)?audio.currentTime/audio.duration:c.prog;playAt(i,Math.min(1,Math.max(0,p+(e.key==="ArrowRight"?.1:-.1))))}
+      if(e.key===" "||e.key==="Enter"){e.preventDefault();toggle(i)}});
+  });
+  document.getElementById('btn-all').addEventListener('click',()=>{
+    if(queue&&!audio.paused){audio.pause();return}
+    if(queue&&current>=0&&audio.currentTime>0){audio.play().catch(()=>{});return}
+    queue=true;playAt(current>=0?current:0,0)});
+  document.querySelectorAll('.speed button').forEach(b=>b.addEventListener('click',()=>{
+    rate=parseFloat(b.dataset.rate);audio.playbackRate=rate;
+    document.querySelectorAll('.speed button').forEach(x=>x.setAttribute('aria-pressed',x===b))}));
+  new ResizeObserver(drawAll).observe(grid);
+  drawAll();loadWaves(cards);
+}
+
+function draw(c){
+  const cv=c.canvas,dpr=window.devicePixelRatio||1,w=cv.clientWidth,h=cv.clientHeight;if(!w)return;
+  if(cv.width!==Math.round(w*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr)}
+  const ctx=cv.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
+  const gap=2,bw=Math.max(1.5,(w-gap*(BARS-1))/BARS),off=css('--wave'),on=css('--wave-on');
+  c.peaks.forEach((p,k)=>{const bh=Math.max(3,p*(h-4)),x=k*(bw+gap),y=(h-bh)/2;
+    ctx.fillStyle=(k+.5)/BARS<=c.prog?on:off;ctx.beginPath();
+    ctx.roundRect?ctx.roundRect(x,y,bw,bh,bw/2):ctx.rect(x,y,bw,bh);ctx.fill()});
+  cv.setAttribute('aria-valuenow',Math.round(c.prog*100));
+}
+const drawAll=()=>cards.forEach(draw);
+
+async function loadWaves(list){
+  const tok=++waveToken;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+  let ac;try{ac=new AC()}catch(e){return}
+  for(const c of list){
+    if(tok!==waveToken)break;
+    try{const buf=await (await fetch(c.src)).arrayBuffer();
+      const ab=await new Promise((res,rej)=>{const p=ac.decodeAudioData(buf,res,rej);if(p&&p.then)p.then(res,rej)});
+      if(tok!==waveToken)break;
+      const d=ab.getChannelData(0),step=Math.floor(d.length/BARS),pk=[];
+      for(let b=0;b<BARS;b++){let m=0;for(let j=b*step;j<(b+1)*step;j+=16){const v=Math.abs(d[j]);if(v>m)m=v}pk.push(m)}
+      const mx=Math.max(...pk)||1;c.peaks=pk.map(v=>.12+.88*Math.pow(v/mx,.8));c.dur=ab.duration;
+      if(cards[current]!==c)c.time.textContent=fmt(ab.duration);draw(c);
+    }catch(e){}
+  }
+  try{ac.close()}catch(e){}
+}
+
+function stopAll(){queue=false;try{audio.pause()}catch(e){}current=-1}
+function setPlaying(i){cards.forEach((c,k)=>c.el.classList.toggle('playing',k===i&&!audio.paused))}
+function load(i){
+  if(current!==i){if(current>=0&&cards[current]){const o=cards[current];o.prog=0;o.time.textContent=fmt(o.dur);draw(o)}
+    current=i;audio.src=cards[i].src;}
+  audio.playbackRate=rate;
+}
+function playAt(i,p){
+  load(i);const c=cards[i];
+  const go=()=>{if(audio.duration)audio.currentTime=p*audio.duration;audio.play().catch(()=>{})};
+  if(audio.readyState>=1)go();else audio.addEventListener('loadedmetadata',go,{once:true});
+  c.prog=p;draw(c);
+}
+function toggle(i){
+  if(current===i&&!audio.paused){audio.pause();return}
+  if(current===i&&!audio.ended&&audio.currentTime>0){audio.play().catch(()=>{});return}
+  playAt(i,0);
+}
+function updateAllBtn(){const b=document.getElementById('btn-all');if(!b)return;const on=queue&&!audio.paused;
+  b.querySelector('span').textContent=on?'Pausar sequência':'Ouvir todas em sequência';
+  b.querySelector('svg').innerHTML=on?'<rect x="3" y="2.5" width="3.5" height="11" rx="1"/><rect x="9.5" y="2.5" width="3.5" height="11" rx="1"/>':'<path d="M3 2.5v11l10-5.5z"/>'}
+audio.addEventListener('play',()=>{setPlaying(current);updateAllBtn()});
+audio.addEventListener('pause',()=>{setPlaying(-1);updateAllBtn()});
+audio.addEventListener('timeupdate',()=>{const c=cards[current];if(!c)return;
+  c.prog=audio.duration?audio.currentTime/audio.duration:0;c.time.textContent=fmt(audio.currentTime);draw(c)});
+audio.addEventListener('ended',()=>{const c=cards[current];if(!c)return;c.prog=0;c.time.textContent=fmt(c.dur);draw(c);setPlaying(-1);
+  if(queue&&current<cards.length-1){const nx=current+1;cards[nx].el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest'});setTimeout(()=>{if(queue)playAt(nx,0)},600)}
+  else{queue=false;updateAllBtn()}});
+
+async function renderBaixar(){
+  stopAll();hdr.dataset.sym="⬇";document.title="Baixar site";
+  hdrIn.innerHTML='<h1>Baixar o <span>site</span></h1><p class="lead">Gera um único arquivo .zip com o index.html e todos os áudios, pronto para subir no GitHub e na Vercel.</p>';
+  main.innerHTML='<button class="btn-all" id="zipb" type="button">Baixar espanol-en-audio.zip</button><p id="zipm" style="color:var(--muted)"></p>';
+  document.getElementById('zipb').onclick=async()=>{
+    const m=document.getElementById('zipm');
+    try{
+      const dl=await claude.use("downloads");if(!dl){m.textContent="Download indisponível aqui. Abra no navegador.";return}
+      if(!window.JSZip){await new Promise((ok,no)=>{const sc=document.createElement('script');sc.src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js";sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)})}
+      const z=new JSZip(),f=z.folder("espanol-en-audio");
+      f.file("index.html",await (await fetch("site.txt")).text());
+      const list=[];TOPICS.forEach(t=>t.phrases.forEach((p,i)=>list.push(`audios/${t.slug}/${String(p[3]||i+1).padStart(2,"0")}.mp3`)));
+      let n=0;
+      for(let k=0;k<list.length;k+=10){
+        await Promise.all(list.slice(k,k+10).map(async u=>{f.file(u,await (await fetch(u)).arrayBuffer());n++;m.textContent="Preparando "+n+" de "+list.length+"..."}));
+      }
+      m.textContent="Compactando...";
+      const blob=await z.generateAsync({type:"blob",compression:"STORE"});
+      await dl.save({filename:"espanol-en-audio.zip",data:blob});m.textContent="Arquivo enviado para download.";
+    }catch(e){m.textContent=(e&&e.code==='declined')?"Download cancelado.":"Não foi possível gerar o arquivo. Tente de novo."}
+  };
+}
+function route(){
+  if(location.hash==='#baixar'){renderBaixar();return}
+  const slug=location.hash.replace('#','');const t=TOPICS.find(x=>x.slug===slug);
+  t?renderTopic(t):renderHome();window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);
+matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',drawAll);
+new MutationObserver(drawAll).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+route();
+</script>
+
+</body></html>
