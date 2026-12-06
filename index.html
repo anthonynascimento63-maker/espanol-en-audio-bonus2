@@ -133,7 +133,7 @@ function renderTopic(t){
     <canvas class="wave" tabindex="0" role="slider" aria-label="Posição do áudio ${n}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></canvas>
     <span class="time">${fmt(dur)}</span></div>`;
     grid.appendChild(el);
-    const c={el,src:`audios/${t.slug}/${n}.mp3`,dur,peaks:fakePeaks(i+3),prog:0,canvas:el.querySelector('.wave'),time:el.querySelector('.time')};
+    const c={el,src:`/${t.slug}/${n}.mp3`,dur,peaks:fakePeaks(i+3),prog:0,canvas:el.querySelector('.wave'),time:el.querySelector('.time')};
     cards.push(c);
     el.querySelector('.play').addEventListener('click',()=>{queue=false;updateAllBtn();toggle(i)});
     c.canvas.addEventListener('click',e=>{const r=c.canvas.getBoundingClientRect();playAt(i,Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)))});
